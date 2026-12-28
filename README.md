@@ -1,6 +1,14 @@
 # nokto-shopify-sync-core
 
-Generic Shopify Admin REST client for syncing inventory quantity and price from external sources. Retries on HTTP 429 using Shopify's `Retry-After` header (bounded), follows `Link` pagination automatically, supports OAuth client-credentials token acquisition and a dry-run mode.
+**Stock and prices live in one system. The store shows another number. This moves the numbers across by SKU, and reports what it does not know instead of guessing.**
+
+[![CI](https://github.com/noktohq/nokto-shopify-sync-core/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/noktohq/nokto-shopify-sync-core/actions/workflows/ci.yml) · [MIT](LICENSE)
+
+An unknown quantity is never written as zero, duplicate SKUs are skipped and reported, and `dry_run` shows the changes before anything is written.
+
+A Python client for the Shopify Admin REST API. Retries on HTTP 429 using Shopify's `Retry-After` header (bounded), follows `Link` pagination automatically and supports OAuth client-credentials token acquisition.
+
+62 tests. They run offline, without a Shopify account.
 
 ## Installation
 
@@ -102,9 +110,14 @@ pytest tests/ -v
 
 ## Evidence
 
-- `tests/test_shopify_sync.py` — 62 tests, all passing (2026-10-17). HTTP
+- `tests/test_shopify_sync.py` — 62 tests, all passing (2026-12-28). HTTP
   calls are mocked (`unittest.mock.MagicMock`); the suite makes no real
   network calls and needs no Shopify credentials.
 - CI (`.github/workflows/ci.yml`) runs `pytest tests/ -v` on every push and
   pull request.
 
+## Need this in your business?
+
+Built by [Edin Nokto](https://github.com/noktohq), Founder | Systems Architect & AI Engineer.
+
+**[Tell me what you want to automate →](https://nokto.no/en/kontakt/?fra=github-sync-core#kontaktForm)** Reply within one business day. Fixed price before I start.

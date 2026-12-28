@@ -11,6 +11,9 @@ waiting: []
 blockers: []
 decisions_needed: []
 done:
+  - what: README med problemet først og kontaktlenke
+    at: '2026-12-28'
+    evidence: README.md
   - what: 'PR #2 (claude/analyser-repo) merget'
     at: '2026-09-21'
     evidence: commit 599009c
