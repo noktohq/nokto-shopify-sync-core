@@ -1,14 +1,10 @@
 # nokto-shopify-sync-core
 
-**Stock and prices live in one system. The store shows another number. This moves the numbers across by SKU, and reports what it does not know instead of guessing.**
+**Stock lives in one system, the store in another. This moves the numbers, and never guesses.**
 
 [![CI](https://github.com/noktohq/nokto-shopify-sync-core/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/noktohq/nokto-shopify-sync-core/actions/workflows/ci.yml) · [MIT](LICENSE)
 
-An unknown quantity is never written as zero, duplicate SKUs are skipped and reported, and `dry_run` shows the changes before anything is written.
-
-A Python client for the Shopify Admin REST API. Retries on HTTP 429 using Shopify's `Retry-After` header (bounded), follows `Link` pagination automatically and supports OAuth client-credentials token acquisition.
-
-62 tests. They run offline, without a Shopify account.
+Python client for the Shopify Admin REST API. Matches by SKU, with bounded retries, pagination, OAuth client credentials and `dry_run`.
 
 ## Installation
 
@@ -118,6 +114,4 @@ pytest tests/ -v
 
 ## Need this in your business?
 
-Built by [Edin Nokto](https://github.com/noktohq), Founder | Systems Architect & AI Engineer.
-
-**[Tell me what you want to automate →](https://nokto.no/en/kontakt/?fra=github-sync-core#kontaktForm)** Reply within one business day. Fixed price before I start.
+**[Tell me what you want to automate →](https://nokto.no/en/kontakt/?fra=github-sync-core#kontaktForm)**
